@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07020d">
+<title>MAZIYAR'S HELL | جهنم مازیار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;600;700;800;900&family=Cinzel:wght@700;900&display=swap');
+:root{
+ --bk:#08050d;--bk2:#100818;--panel:rgba(22,10,31,.88);--panel2:#1b0d27;
+ --pu:#8f35c9;--pu2:#c77dff;--rd:#ed174b;--rd2:#ff496f;
+ --gold:#e8c47a;--tx:#f7edf9;--muted:#b6a5bd;--line:rgba(192,111,235,.24);
+ --shadow:0 22px 70px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% -15%,rgba(126,34,168,.32),transparent 42%),
+ radial-gradient(ellipse at 100% 55%,rgba(151,9,48,.16),transparent 38%),
+ radial-gradient(ellipse at 0% 85%,rgba(89,27,135,.18),transparent 35%),
+ linear-gradient(145deg,#08050d,#100817 55%,#09040c);
+ background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;
+ background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+ background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+body:not(.touch){cursor:none}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65}
+#cur{position:fixed;left:-30px;top:-30px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,rgba(255,40,100,.35),rgba(153,48,211,.18) 48%,transparent 72%);z-index:99;pointer-events:none;margin:-27px 0 0 -27px}
+body.touch #cur{display:none}
+#load{position:fixed;inset:0;background:#08050d;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s,visibility .8s}
+#load:before{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(196,90,240,.2);border-radius:50%;box-shadow:0 0 80px rgba(148,40,205,.18),inset 0 0 80px rgba(148,40,205,.1)}
+#load.h{opacity:0;visibility:hidden}
+#load h2{font-family:Lalezar;font-size:clamp(38px,8vw,64px);letter-spacing:2px;margin:0;color:#f5dfff;text-shadow:0 0 12px var(--pu2),0 0 38px var(--rd);z-index:1}
+#load i{width:210px;height:3px;background:#2a1733;overflow:hidden;z-index:1}
+#load i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pu2),var(--rd));box-shadow:0 0 15px var(--rd);animation:ld 1.5s forwards}
+@keyframes ld{to{width:100%}}
+nav{position:fixed;top:0;inset-inline:0;z-index:50;display:flex;align-items:center;gap:7px;padding:12px clamp(14px,4vw,54px);
+ background:rgba(8,5,13,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(184,88,224,.22);box-shadow:0 10px 40px #0005}
+.lg{font-family:Cinzel,Lalezar,serif;font-weight:900;font-size:17px;letter-spacing:1.5px;margin-inline-end:auto;color:#f4dfff;text-shadow:0 0 18px #a33bdc;cursor:pointer;direction:ltr;white-space:nowrap}
+.lg:before{content:"✦";color:var(--rd2);margin-right:9px}
+nav a{color:#cbbbd2;padding:9px 13px;border-radius:5px;font-size:13px;cursor:pointer;transition:.25s;display:flex;gap:7px;align-items:center;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav a:hover,nav a.act{color:white;background:linear-gradient(110deg,rgba(130,39,184,.25),rgba(219,20,73,.16));border-color:rgba(195,105,230,.35);box-shadow:inset 0 -2px var(--rd),0 0 22px rgba(152,47,197,.12)}
+nav a span{font-size:16px}
+.pg{display:none;position:relative;z-index:2;padding:112px 22px 72px;max-width:1220px;margin:auto;min-height:75vh}
+.pg.on{display:block;animation:pageIn .55s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.hero{position:relative;min-height:590px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 22px 30px;isolation:isolate}
+.hero:before{content:"";position:absolute;z-index:-1;inset:3% 8%;border:1px solid rgba(171,80,214,.15);clip-path:polygon(4% 0,96% 0,100% 10%,100% 90%,96% 100%,4% 100%,0 90%,0 10%);background:radial-gradient(ellipse at center,rgba(101,30,134,.2),transparent 68%)}
+.hero:after{content:"";position:absolute;z-index:-1;width:min(650px,90vw);height:min(650px,90vw);border-radius:50%;border:1px solid rgba(192,88,230,.12);box-shadow:0 0 0 26px rgba(151,52,195,.025),0 0 0 54px rgba(151,52,195,.02),0 0 100px rgba(160,44,210,.13);animation:hellPulse 6s ease-in-out infinite}
+@keyframes hellPulse{50%{transform:scale(1.035);box-shadow:0 0 0 34px rgba(151,52,195,.025),0 0 0 68px rgba(151,52,195,.02),0 0 130px rgba(160,44,210,.2)}}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;color:#d4a8e9;border:1px solid rgba(189,105,224,.35);background:rgba(30,10,42,.65);padding:7px 18px;font-size:11px;letter-spacing:3px;direction:ltr;margin-bottom:22px}
+.hero-kicker:before,.hero-kicker:after{content:"";width:24px;height:1px;background:var(--rd)}
+.gl{font-family:Lalezar;font-size:clamp(62px,11vw,132px);line-height:1.08;margin:0;position:relative;display:inline-block;letter-spacing:1px;color:#fff1ff;text-shadow:0 0 10px #d89aff,0 0 34px rgba(164,50,212,.8),0 8px 0 #3a124f}
+.gl:before,.gl:after{content:attr(data-t);position:absolute;inset:0;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.12);pointer-events:none}
+.gl:before{transform:translate(4px,3px);color:rgba(221,24,77,.12);z-index:-1}
+.gl:after{transform:translate(-3px,-2px);color:rgba(166,71,224,.18);z-index:-2}
+.en2{font-family:Cinzel,serif;letter-spacing:clamp(3px,1vw,9px);color:#dca7f3;font-size:clamp(11px,2vw,15px);margin:15px 0 18px;direction:ltr;text-shadow:0 0 18px #8e32bb}
+.sub{max-width:650px;margin:0 auto 28px;color:#c9b9d0;line-height:2.2;font-size:15px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.btn{font-family:inherit;font-weight:800;font-size:15px;color:#fff;border:1px solid rgba(232,164,255,.5);padding:14px 28px;min-width:170px;cursor:pointer;
+ background:linear-gradient(110deg,#7024a2,#a21e64 58%,#d21c4c);box-shadow:0 8px 0 #310d3e,0 13px 30px rgba(146,24,91,.28),inset 0 1px rgba(255,255,255,.22);
+ clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);
+ transition:transform .2s,filter .2s,box-shadow .2s;position:relative;overflow:hidden;margin:7px}
+.btn:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.24),transparent 75%);transform:translateX(-120%);transition:.55s}
+.btn:hover{transform:translateY(-4px);filter:brightness(1.22);box-shadow:0 12px 0 #310d3e,0 18px 38px rgba(206,24,83,.38),0 0 24px #a43dc7}
+.btn:hover:before{transform:translateX(120%)}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #310d3e}
+.btn.s{background:linear-gradient(120deg,#21102e,#351127);border:1px solid rgba(186,112,218,.45);box-shadow:0 6px 0 #0b0610,0 12px 25px #0005}
+.stats{display:flex;gap:13px;justify-content:center;margin:40px 0 18px;flex-wrap:wrap}
+.stat{position:relative;background:linear-gradient(145deg,rgba(33,15,45,.92),rgba(15,8,21,.94));border:1px solid rgba(174,89,213,.28);padding:16px 28px;min-width:145px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.stat:after{content:"";position:absolute;top:0;right:0;width:36px;height:2px;background:var(--rd);box-shadow:0 0 12px var(--rd)}
+.stat b{display:block;font-family:Lalezar;font-size:38px;color:#f0caff;text-shadow:0 0 15px var(--pu);line-height:1.1}
+.stat span{font-size:12px;color:#bda9c5}
+.mq{overflow:hidden;direction:ltr;border-block:1px solid rgba(169,69,209,.22);margin:45px -22px 0;background:rgba(7,3,12,.7);padding:12px 0;white-space:nowrap}
+.mq span{display:inline-block;animation:mq 28s linear infinite;font-family:Cinzel,serif;font-size:15px;letter-spacing:4px;color:#b87bdd}
+@keyframes mq{to{transform:translateX(-50%)}}
+h2.t{font-family:Lalezar;font-size:clamp(30px,5vw,44px);text-align:center;margin:0 0 4px;color:#f3dfff;text-shadow:0 0 24px rgba(163,57,208,.48)}
+.q{text-align:center;color:var(--muted);margin-bottom:24px;font-size:13px}
+.info{display:flex;justify-content:space-between;color:#cbb5d4;font-size:13px;margin-bottom:10px}
+.bar{height:7px;background:#261331;overflow:hidden;margin-bottom:24px;border:1px solid #482354}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pu2),var(--rd));box-shadow:0 0 14px var(--rd);transition:.5s}
+.arena{display:flex;gap:22px;align-items:stretch;max-width:940px;margin:0 auto}
+.c{flex:1;min-width:0;background:linear-gradient(155deg,rgba(37,16,50,.96),rgba(12,7,18,.98));border:1px solid rgba(171,91,210,.38);padding:12px;text-align:center;cursor:pointer;transition:transform .25s,border-color .3s,box-shadow .3s,opacity .6s,filter .6s;position:relative;overflow:hidden;box-shadow:0 18px 40px #0006}
+.c:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(199,125,255,.1),transparent 40%,rgba(236,23,75,.08));opacity:.7}
+.c:after{content:"";position:absolute;top:0;left:0;width:42px;height:2px;background:var(--rd);box-shadow:0 0 15px var(--rd)}
+.c:hover{transform:translateY(-7px);border-color:#d65aff;box-shadow:0 20px 55px rgba(139,43,190,.28),0 0 0 1px rgba(239,23,83,.25)}
+.c.king:before{content:"♛ پادشاه جهنم";position:absolute;inset:auto 12px auto auto;top:12px;z-index:3;background:linear-gradient(90deg,#8b2ac4,#d41d56);color:#fff;font-weight:900;font-size:11px;padding:6px 13px;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px)}
+.c.win{border-color:var(--gold);box-shadow:0 0 45px rgba(232,196,122,.35);animation:wn .7s}
+.c.out{animation:ot .7s forwards;pointer-events:none}
+@keyframes wn{50%{transform:scale(1.045)}}
+@keyframes ot{30%{filter:saturate(3) brightness(2)}to{opacity:0;transform:translateY(60px) rotate(8deg) scale(.65);filter:blur(10px) grayscale(1)}}
+.c.in{animation:ci .6s}@keyframes ci{from{opacity:0;transform:translateX(-65px) rotate(-5deg) scale(.85)}}
+.pic{width:100%;aspect-ratio:1;border-radius:2px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 25%,hsl(var(--h),55%,27%),#100817 75%);display:flex;align-items:center;justify-content:center;border:1px solid rgba(204,122,235,.24)}
+.pic:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 35px rgba(0,0,0,.45)}
+.pic b{font-family:Cinzel,serif;font-size:72px;color:rgba(255,255,255,.85);text-shadow:0 0 24px hsl(var(--h),90%,60%)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fa{font-family:Lalezar;font-size:25px;margin-top:10px;color:#fff}
+.en{font-family:Cinzel,serif;font-size:12px;color:#d4a5ec;direction:ltr;overflow-wrap:anywhere}
+.gp{display:inline-block;font-size:10px;margin-top:8px;padding:4px 12px;color:#e9d2f5;background:rgba(124,42,164,.22);border:1px solid rgba(191,111,225,.25);letter-spacing:1px}
+.vs{align-self:center;font-family:Cinzel,serif;font-size:34px;color:#fa4774;text-shadow:0 0 25px #e91a52;letter-spacing:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+.chip{padding:8px 17px;border:1px solid rgba(179,103,213,.3);background:#170d20;color:#d9c6e1;cursor:pointer;font-family:inherit;font-size:12px;transition:.2s;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.chip:hover,.chip.on{background:linear-gradient(100deg,#64218c,#a31c53);border-color:#d77af0;color:white;box-shadow:0 0 18px rgba(162,47,199,.25)}
+#sr{display:block;margin:0 auto;width:min(500px,100%);padding:14px 20px;border:1px solid rgba(185,105,220,.4);background:rgba(13,7,19,.92);color:var(--tx);font-family:inherit;font-size:14px;outline:0;border-radius:2px;box-shadow:inset 0 0 20px #0007}
+#sr:focus{border-color:#c66be7;box-shadow:0 0 0 3px rgba(164,61,197,.12),inset 0 0 20px #0007}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;margin-top:14px}
+.grid .fa{font-size:19px}
+.grid .c{padding:9px}
+.rv{opacity:0;transform:translateY(24px);transition:.55s}.rv.v{opacity:1;transform:none}
+.row{display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,rgba(35,15,48,.95),rgba(16,8,23,.96));border:1px solid rgba(173,90,208,.25);padding:10px 14px;margin:10px 0;position:relative}
+.row:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--pu2),var(--rd))}
+.row .n{font-family:Lalezar;font-size:27px;width:36px;color:#e8c4f8;text-align:center}.row .pic{width:54px;flex:none}.row .pic b{font-size:20px}
+.row .bb{flex:1;min-width:0}.row .bb i{display:block;height:5px;background:linear-gradient(90deg,var(--pu),var(--rd));margin-top:7px}
+.box{background:linear-gradient(145deg,rgba(32,14,43,.96),rgba(13,7,19,.97));border:1px solid rgba(180,95,217,.3);padding:30px;text-align:center;line-height:2.1;box-shadow:var(--shadow);position:relative}
+.box:before,.box:after{content:"";position:absolute;width:34px;height:34px;border-color:var(--rd);border-style:solid;pointer-events:none}
+.box:before{top:-1px;right:-1px;border-width:2px 2px 0 0}.box:after{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+#m{position:fixed;inset:0;z-index:150;background:rgba(3,1,7,.91);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+#m.on{display:flex;animation:pageIn .35s}#mc{max-width:760px;width:100%;max-height:90vh;overflow:auto}#mc textarea{width:100%;height:260px;direction:ltr;background:#08050d;color:#d6b2e8;border:1px solid #71358b;padding:12px}
+footer{position:relative;z-index:2;text-align:center;padding:34px 14px 50px;font-size:12px;color:#a98ab8;border-top:1px solid rgba(139,43,226,.25);background:rgba(5,3,9,.72)}
+#fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:120}
+.sh{animation:sk .45s}@keyframes sk{20%{transform:translate(-6px,4px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,-3px)}80%{transform:translate(4px,3px)}}
+.detail-modal{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:18px;background:linear-gradient(145deg,#24102f,#0d0712);border:1px solid rgba(198,111,231,.5);padding:18px;box-shadow:0 25px 90px #000}
+.detail-modal .pic{max-height:350px}
+.detail-content{text-align:right;min-width:0}
+.detail-content h2{font:34px Lalezar;margin:4px 0;color:#f5dcff}
+.detail-content .en{font-size:14px;text-align:right}
+.detail-content h3{font:22px Lalezar;color:#d7a4ef;margin:18px 0 4px}
+.detail-content p,.detail-content li{color:#cbb9d2;line-height:2;font-size:13px}
+.detail-content ul{padding-right:20px;margin:5px 0}
+.detail-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:760px){
+ nav{top:auto;bottom:0;border-top:1px solid rgba(139,43,226,.35);border-bottom:0;justify-content:space-around;padding:6px 3px calc(6px + env(safe-area-inset-bottom));gap:0}
+ .lg{display:none}nav a{flex-direction:column;font-size:10px;gap:2px;padding:6px 8px}nav a span{font-size:19px}
+ .pg{padding:28px 13px 105px;min-height:70vh}
+ .hero{min-height:calc(100vh - 125px);padding:35px 5px 20px}
+ .hero:before{inset:2% 0}
+ .sub{font-size:13px}
+ .stats{gap:7px;margin:28px 0 12px}
+ .stat{min-width:calc(33.33% - 7px);padding:12px 7px;font-size:11px}
+ .stat b{font-size:30px}
+ .arena{flex-direction:column;gap:10px}
+ .arena .c{display:flex;align-items:center;gap:12px;width:100%;padding:9px;text-align:right}
+ .arena .pic{width:112px;flex:none}
+ .arena .c>div:last-child{flex:1}
+ .vs{font-size:22px}
+ .pic b{font-size:44px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid .c{padding:7px}
+ .grid .fa{font-size:16px}
+ .grid .en{font-size:10px}
+ .detail-modal{grid-template-columns:1fr;padding:12px}
+ .detail-modal .pic{max-height:280px;max-width:280px;margin:auto;width:100%}
+ .detail-content h2{font-size:29px}
+ .detail-footer .btn{min-width:0;flex:1;padding:11px 12px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* ==============================
+   دروازه ورود و پنل بازیکن
+   ============================== */
+#authGate{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 15%,rgba(119,34,158,.32),transparent 48%),rgba(5,2,9,.98);overflow:auto}
+#authGate.hidden{display:none}
+.auth-card{width:min(470px,100%);padding:30px;background:linear-gradient(145deg,rgba(35,14,48,.98),rgba(10,5,15,.99));border:1px solid rgba(196,111,231,.5);box-shadow:0 25px 90px #000b;position:relative;text-align:center}
+.auth-card:before,.auth-card:after{content:"";position:absolute;width:35px;height:35px;border-color:var(--rd);border-style:solid}
+.auth-card:before{top:-1px;right:-1px;border-width:2px 2px 0 0}.auth-card:after{bottom:-1px;left:-1px;border-width:0 0 2px 2px}
+.auth-title{font:42px Lalezar;color:#f3dfff;text-shadow:0 0 20px var(--pu);margin:0}
+.auth-sub{color:#bca8c8;font-size:13px;line-height:2;margin:3px 0 20px}
+.auth-tabs{display:flex;gap:8px;margin:18px 0}
+.auth-tabs button{flex:1;padding:11px;border:1px solid var(--line);background:#170d20;color:#d8c6e1;font:inherit;cursor:pointer}
+.auth-tabs button.active{background:linear-gradient(100deg,#64218c,#a31c53);color:white;border-color:#d77af0}
+.auth-field{text-align:right;margin:12px 0}
+.auth-field label{display:block;color:#d8c2e3;font-size:12px;margin-bottom:6px}
+.auth-field input{width:100%;padding:13px 14px;background:#09050e;border:1px solid rgba(185,105,220,.4);color:white;font:14px Vazirmatn,Tahoma;outline:none;direction:rtl}
+.auth-field input:focus{border-color:#d77af0;box-shadow:0 0 0 3px #a43dc722}
+#authMessage{min-height:28px;color:#f3b2c9;font-size:12px;line-height:1.8;margin-top:10px}
+.auth-note{font-size:11px;color:#8f7a9b;line-height:1.8;margin-top:12px}
+.profile-wrap{max-width:850px;margin:0 auto}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.profile-stat{padding:18px 10px;background:#160c20;border:1px solid var(--line);text-align:center}
+.profile-stat b{display:block;font:32px Lalezar;color:#edcaff}
+.profile-stat span{font-size:11px;color:#bda9c5}
+.history-item{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:right;padding:13px 15px;margin:8px 0;background:#160c20;border:1px solid var(--line);font-size:13px}
+.history-item small{display:block;color:#a992b6;font-size:11px;margin-top:4px}
+.history-empty{padding:22px;text-align:center;color:#bda9c5;border:1px dashed var(--line)}
+.profile-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+@media(max-width:600px){#authGate{padding:14px}.auth-card{padding:23px 17px}.auth-title{font-size:35px}.profile-grid{gap:6px}.profile-stat{padding:12px 5px}.profile-stat b{font-size:26px}.history-item{align-items:flex-start}}
+
+</style>
+
+</head>
+<body>
+<div id="authGate">
+ <div class="auth-card">
+  <div style="font-size:34px">🔥</div>
+  <h1 class="auth-title">MAZIYAR'S HELL</h1>
+  <p class="auth-sub">برای ورود به قلمرو جهنم مازیار، وارد حساب شو یا یک حساب جدید بساز.</p>
+  <div class="auth-tabs">
+   <button id="loginTab" class="active" type="button" onclick="setAuthMode('login')">ورود</button>
+   <button id="registerTab" type="button" onclick="setAuthMode('register')">ثبت‌نام</button>
+  </div>
+  <form id="authForm" onsubmit="submitAuth(event)">
+   <div class="auth-field" id="displayNameField" style="display:none"><label for="displayNameInput">نام نمایشی</label><input id="displayNameInput" maxlength="40" autocomplete="nickname" placeholder="مثلاً مازیار"></div>
+   <div class="auth-field"><label for="usernameInput">نام کاربری انگلیسی</label><input id="usernameInput" maxlength="20" autocomplete="username" placeholder="مثلاً Maziar_01" required></div>
+   <div class="auth-field"><label for="passwordInput">رمز عبور</label><input id="passwordInput" type="password" minlength="10" maxlength="128" autocomplete="current-password" placeholder="حداقل ۱۰ کاراکتر" required></div>
+   <div class="auth-field" id="confirmPasswordField" style="display:none"><label for="confirmPasswordInput">تکرار رمز عبور</label><input id="confirmPasswordInput" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کن"></div>
+   <button class="btn" id="authSubmit" type="submit" style="width:100%;margin:10px 0 0">ورود به قلمرو</button>
+  </form>
+  <div id="authMessage" role="status" aria-live="polite"></div>
+  <div class="auth-note">حساب کاربری و اطلاعات چالش‌ها در پایگاه داده گوگل ذخیره می‌شوند.</div>
+ </div>
+</div>
+<div id="siteShell" style="display:none">
+<div id="load"><h2>MAZIYAR'S HELL</h2><i><b></b></i><small style="color:var(--gd)">MAZIYAR'S HELL</small></div>
+<canvas id="fx"></canvas><div id="cur"></div><div id="fl"></div>
+<nav>
+ <div class="lg" onclick="go('home')">✦ MAZIYAR'S HELL</div>
+ <a data-p="home" onclick="go('home')"><span>🏠</span>قلمرو</a>
+ <a data-p="play" onclick="go('play');start()"><span>⚔️</span>نبرد</a>
+ <a data-p="chars" onclick="go('chars')"><span>👹</span>دانشنامه</a>
+ <a data-p="top" onclick="go('top')"><span>🏆</span>رتبه‌بندی</a>
+ <a data-p="profile" onclick="go('profile')"><span>👤</span>پروفایل</a>
+ <a data-p="about" onclick="go('about')"><span>👑</span>سازنده</a>
+ <a onclick="tgl(this)" id="snd"><span>🔊</span>صدا</a>
+</nav>
+
+<section class="pg on" id="home"><div class="hero">
+ <div class="hero-kicker">WELCOME TO THE UNDERWORLD</div>
+ <h1 class="gl" data-t="جهنم مازیار">جهنم مازیار</h1>
+ <div class="en2">MAZIYAR'S HELL · THE INFERNAL ARENA</div>
+ <p class="sub">به قلمرو تاریکی خوش آمدی. اینجا میان ۳۶ شخصیت، فقط انتخاب تو تعیین می‌کند چه کسی بر تخت جهنم می‌نشیند. آماده‌ای برای یک نبرد بی‌رحمانه؟</p>
+ <div class="hero-actions"><button class="btn" onclick="go('play');start()">⚔ ورود به میدان نبرد</button><button class="btn s" onclick="go('chars')">☠ مشاهده پرونده شخصیت‌ها</button></div>
+ <div class="stats"><div class="stat"><b id="s1">0</b><span>شخصیت در قلمرو</span></div><div class="stat"><b id="s2">0</b><span>انتخاب ثبت‌شده</span></div><div class="stat"><b id="s3">0</b><span>قهرمانی نهایی</span></div></div>
+ <div class="mq"><span id="mq"></span></div>
+</div></section>
+
+<section class="pg" id="play"><h2 class="t">⚔ میدان انتخاب</h2><div class="q" id="pq">یکی رو انتخاب کن، اون یکی حذف می‌شه!</div><div id="app"></div>
+ <div style="text-align:center;margin-top:16px"><button class="btn s" onclick="start()">🔄 شروع دوباره</button></div></section>
+
+<section class="pg" id="chars"><h2 class="t">☠ دانشنامه شخصیت‌ها</h2><div class="q">از کوچک‌ترین نقش تا بزرگ‌ترین</div>
+ <input id="sr" placeholder="🔍 جستجو (فارسی یا انگلیسی)..." oninput="drawChars()"><div class="chips" id="chips"></div><div class="grid" id="grid"></div></section>
+
+<section class="pg" id="top"><h2 class="t">♛ تالار افتخار</h2><div class="q">بر اساس تعداد برد در چالش‌ها</div><div id="tl"></div></section>
+
+<section class="pg" id="profile"><div class="profile-wrap">
+ <h2 class="t">👤 پروفایل بازیکن</h2><div class="q">اطلاعات حساب و سابقه نبردهای تو</div>
+ <div class="box"><h2 id="profileDisplayName" style="font:34px Lalezar;color:#f3dfff;margin:0">بازیکن</h2><div id="profileUsername" style="direction:ltr;color:#c7a4d9">@username</div><div id="profileRole" style="color:#dca7f3;font-size:12px;margin-top:7px">بازیکن</div>
+  <div class="profile-grid"><div class="profile-stat"><b id="profileChallenges">۰</b><span>چالش‌های تکمیل‌شده</span></div><div class="profile-stat"><b id="profileWins">۰</b><span>بردهای ثبت‌شده</span></div><div class="profile-stat"><b id="profileStreak">۰</b><span>بهترین روند</span></div></div>
+  <div id="profileStatus" style="font-size:12px;color:#c9b4d4">اطلاعات حساب از سرور دریافت می‌شود.</div>
+ </div>
+ <h2 class="t" style="font-size:30px;margin-top:30px">📜 تاریخچه چالش‌ها</h2><div id="challengeHistory"><div class="history-empty">در حال دریافت تاریخچه...</div></div>
+ <div class="profile-actions"><button class="btn s" onclick="refreshAccountData()">🔄 به‌روزرسانی</button><button class="btn" onclick="logoutAccount()">خروج از حساب</button></div>
+</div></section>
+
+<section class="pg" id="about"><h2 class="t">♛ خالق این قلمرو</h2>
+ <div class="box"><div class="gl" data-t="مازیار" style="font-size:80px">مازیار</div><p>این سایت با عشق و جنون توسط <b style="color:var(--gd)">مازیار</b> ساخته شده 🔥<br>طراحی، کدنویسی و ایده: مازیار</p>
+ <button class="btn s" onclick="guide()">📁 اسم فایل عکس‌ها</button></div></section>
+
+<footer>✦ طراحی و ساخت: <b>مازیار</b> ✦ همه حقوق شخصیت‌ها متعلق به صاحبان اصلی است ✦ © مازیار</footer>
+<div id="m" onclick="if(event.target==this)this.classList.remove('on')"><div id="mc"></div></div>
+
+<script>
+const RAW=`charlie|Charlie Morningstar|چارلی مورنینگ‌استار|هتل
+vaggie|Vaggie|واگی|هتل
+alastor|Alastor|آلاستور|هتل
+angel|Angel Dust|انجل داست|هتل
+husk|Husk|هاسک|هتل
+niffty|Niffty|نیفتی|هتل
+pentious|Sir Pentious|سر پنشس|هتل
+eggboiz|Egg Boiz (Pentious's Eggs)|تخم‌مرغ‌های پنشس|هتل
+cherri|Cherri Bomb|چری بامب|هتل
+fatnuggets|Fat Nuggets|فت ناگتس|هتل
+lucifer|Lucifer Morningstar|لوسیفر مورنینگ‌استار|خانواده
+lilith|Lilith Morningstar|لیلیت مورنینگ‌استار|خانواده
+baxter|Baxter|باکستر|جهنم
+mimzy|Mimzy|میمزی|جهنم
+rosie|Rosie|رُزی|اورلرد
+carmilla|Carmilla Carmine|کارمیلا کارمین|اورلرد
+zestial|Zestial|زستیال|اورلرد
+vox|Vox|واکس|وی‌ها
+velvette|Velvette|ولوت|وی‌ها
+valentino|Valentino|ولنتینو|وی‌ها
+katie|Katie Killjoy|کیتی کیل‌جوی|جهنم
+tom|Tom Trench|تام ترنچ|جهنم
+odette|Odette|اودت|جهنم
+arackniss|Arackniss|آراکنیس|جهنم
+henroin|Henroin|هنروین|جهنم
+molly|Molly|مولی|جهنم
+razzle|Razzle|رازل|جهنم
+dazzle|Dazzle|دازل|جهنم
+adam|Adam|آدام|بهشت
+lute|Lute|لوت|بهشت
+emily|Emily|امیلی|بهشت
+sera|Sera|سرا|بهشت
+abel|Abel|هابیل|بهشت
+michael|Michael|مایکل|بهشت
+zeezi|Zeezi|زیزی|بهشت
+saintpeter|Saint Peter|سنت پیتر|بهشت
+travis|Travis|تراویس|بهشت`;
+const C=RAW.split("\n").map(l=>{const[s,e,f,g]=l.split("|");return{s,e,f,g}});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=n=>(+n).toLocaleString("fa-IR");
+const touch=matchMedia("(pointer:coarse)").matches;document.body.classList.toggle("touch",touch);
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const DB={get(){try{return JSON.parse(localStorage.getItem("hz")||"{}")}catch(e){return{}}},set(o){try{localStorage.setItem("hz",JSON.stringify(o))}catch(e){}}};
+/* sound */
+let mute=0,ac;
+function sfx(f,d=.1,t="sine"){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.07;g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function tgl(a){mute=!mute;a.innerHTML=`<span>${mute?"🔇":"🔊"}</span>صدا`}
+/* particles */
+const cv=$("#fx"),cx=cv.getContext("2d");let W,H,mx=-999,my=-999;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
+const COL=["255,23,68","139,43,226","199,125,255","255,207,90"];const SP={};COL.forEach(c=>{const o=document.createElement("canvas");o.width=o.height=48;const g=o.getContext("2d"),r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,`rgba(${c},1)`);r.addColorStop(.3,`rgba(${c},.45)`);r.addColorStop(1,`rgba(${c},0)`);g.fillStyle=r;g.fillRect(0,0,48,48);SP[c]=o});
+const A=Array.from({length:touch?30:50},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,vx:(Math.random()-.5)*.5,vy:touch?-.4-Math.random()*1.4:(Math.random()-.5)*.5,c:COL[Math.random()*4|0],a:.3+Math.random()*.6}));
+let B=[];
+function burst(x,y,n=50){for(let i=0;i<n;i++){const an=Math.random()*6.28,sp=2+Math.random()*7;B.push({x,y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-3,r:2+Math.random()*3,c:COL[Math.random()*4|0],l:60+Math.random()*40})}}
+function loop(){cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
+ for(const p of A){p.x+=p.vx;p.y+=p.vy;
+  if(touch){p.x+=Math.sin(p.y/40)*.4;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}}
+  else{const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<130){p.x+=dx/d*2.2;p.y+=dy/d*2.2}if(p.y<0)p.y=H;if(p.y>H)p.y=0}
+  if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+  cx.globalAlpha=p.a;cx.drawImage(SP[p.c],p.x-p.r*4,p.y-p.r*4,p.r*8,p.r*8)}
+ B=B.filter(p=>p.l-->0);for(const p of B){p.x+=p.vx;p.y+=p.vy;p.vy+=.18;cx.globalAlpha=Math.min(1,p.l/30);cx.drawImage(SP[p.c],p.x-p.r*4,p.y-p.r*4,p.r*8,p.r*8)}
+ requestAnimationFrame(loop)}loop();
+/* cursor + tilt */
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;$("#cur").style.transform=`translate(${mx}px,${my}px)`;
+ const c=e.target.closest&&e.target.closest(".c");if(c&&!touch){const r=c.getBoundingClientRect();c.style.setProperty("--rx",((my-r.top)/r.height-.5)*-16+"deg");c.style.setProperty("--ry",((mx-r.left)/r.width-.5)*16+"deg")}});
+addEventListener("pointerout",e=>{const c=e.target.closest&&e.target.closest(".c");if(c){c.style.removeProperty("--rx");c.style.removeProperty("--ry")}});
+addEventListener("pointerdown",e=>{burst(e.clientX,e.clientY,touch?14:8)});
+/* ui helpers */
+const pic=c=>`<div class="pic" style="--h:${hue(c.s)}"><b>${c.e[0]}</b><img src="images/${c.s}.jpg" alt="" onerror="fb(this,'${c.s}')"></div>`;
+function fb(i,s){const t=["png","webp"],k=+(i.dataset.i||0);if(k<2){i.dataset.i=k+1;i.src=`images/${s}.${t[k]}`}else i.remove()}
+const card=(c,cls="",oc="")=>`<div class="c ${cls}" onclick="${oc}">${pic(c)}<div><div class="fa">${c.f}</div><div class="en">${c.e}</div><span class="gp">${c.g}</span></div></div>`;
+function go(p){$$(".pg").forEach(e=>e.classList.toggle("on",e.id==p));$$("nav [data-p]").forEach(a=>a.classList.toggle("act",a.dataset.p==p));scrollTo(0,0);
+ if(p=="chars")drawChars();if(p=="top")drawTop();if(p=="profile")refreshAccountData();if(p=="home")stats();sfx(520,.06,"triangle");if(navigator.vibrate)navigator.vibrate(10)}
+function stats(){const d=DB.get(),w=Object.values(d.w||{}).reduce((a,b)=>a+b,0),f=Object.values(d.f||{}).reduce((a,b)=>a+b,0);
+ [[C.length,"#s1"],[w,"#s2"],[f,"#s3"]].forEach(([v,id])=>{let n=0;const el=$(id),t=setInterval(()=>{n=Math.min(v,n+Math.ceil(v/30));el.textContent=fa(n);if(n>=v)clearInterval(t)},30)})}
+$("#mq").innerHTML=("MAZIYAR'S HELL ✦ THE INFERNAL ARENA ✦ ساخته مازیار ✦ ").repeat(14);
+function flash(){const f=$("#fl");f.style.transition="none";f.style.opacity=.22;setTimeout(()=>{f.style.transition="opacity .5s";f.style.opacity=0},40)}
+function shake(){document.body.classList.remove("sh");void document.body.offsetWidth;document.body.classList.add("sh")}
+function modal(h){$("#mc").innerHTML=h;$("#m").classList.add("on")}
+function guide(){modal(`<div class="box"><b>اسم فایل عکس‌ها (داخل پوشه images)</b><p style="font-size:13px">هر عکس رو دقیقاً با این اسم‌ها ذخیره کن (png و webp هم قبوله)</p><textarea readonly>${C.map(c=>`${c.s}.jpg  ←  ${c.e} (${c.f})`).join("\n")}</textarea><br><button class="btn" onclick="$('#m').classList.remove('on')">بستن</button></div>`)}
+/* observers */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("v")}));
+/* characters */
+let flt="همه";
+function drawChars(){const gs=["همه",...new Set(C.map(c=>c.g))];
+ $("#chips").innerHTML=gs.map(g=>`<button class="chip ${g==flt?"on":""}" onclick="flt='${g}';drawChars()">${g}</button>`).join("");
+ const q=$("#sr").value.trim().toLowerCase(),d=DB.get().w||{};
+ const L=C.filter(c=>(flt=="همه"||c.g==flt)&&(!q||c.f.includes(q)||c.e.toLowerCase().includes(q)));
+ $("#grid").innerHTML=L.map(c=>card(c,"rv",`info('${c.s}')`)).join("")||"<p class='q'>چیزی پیدا نشد 👻</p>";$$("#grid .rv").forEach(e=>io.observe(e))}
+function info(s){
+ const c=C.find(x=>x.s===s);if(!c)return;
+ const d=DB.get(),w=(d.w||{})[s]||0,f=(d.f||{})[s]||0;
+ const safe=v=>String(v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const known={
+  charlie:["پرنسس جهنم و بنیان‌گذار هتل هازبین؛ او می‌خواهد راهی برای رستگاری ارواح پیدا کند.",["خوش‌بین","مهربان","مصمم"],["جادوی سلطنتی","قدرت‌های جهنمی"],["امیدبخشی","اراده قوی"],["اعتماد بیش از حد","ساده‌دلی"]],
+  vaggie:["مدیر و محافظ هتل هازبین؛ وفاداری و محافظت از چارلی برای او اهمیت زیادی دارد.",["وفادار","جسور","سخت‌گیر"],["مهارت رزمی","استفاده از سلاح"],["انضباط","شجاعت"],["زود عصبانی شدن","سخت‌گیری"]],
+  alastor:["یکی از قدرتمندترین اورلردهای جهنم که با لبخند دائمی و صدای رادیویی شناخته می‌شود.",["مرموز","بااعتمادبه‌نفس","حیله‌گر"],["جادوی سایه","قدرت‌های رادیویی"],["هوش و نفوذ","قدرت بالا"],["غرور","غیرقابل پیش‌بینی بودن"]],
+  angel:["ستاره فیلم‌های بزرگسالان و یکی از ساکنان هتل؛ پشت شوخی‌هایش شخصیتی پیچیده دارد.",["شوخ‌طبع","زبان‌تیز","آسیب‌پذیر"],["مهارت استفاده از سلاح","چابکی"],["سرعت عمل","جسارت"],["رفتارهای پرخطر","پنهان کردن احساسات"]],
+  husk:["بارتندر هتل و اورلرد سابق که اکنون با آلاستور قراردادی دارد.",["بدبین","رک","باتجربه"],["ترفندهای کارتی","توانایی‌های پروازی"],["تجربه","درک دیگران"],["بدبینی","بی‌حوصلگی"]],
+  lucifer:["پادشاه جهنم و پدر چارلی؛ شخصیتی قدرتمند با روحیه‌ای عجیب و خلاق.",["خلاق","قدرتمند","تنها"],["جادوی سلطنتی","تغییر شکل"],["قدرت بسیار زیاد","هوش"],["انزوای عاطفی","بی‌توجهی"]],
+  vox:["یکی از اعضای گروه وی‌ها و ارباب فناوری و رسانه در جهنم.",["کنترل‌گر","خودنما","رقابت‌جو"],["کنترل فناوری","نفوذ رسانه‌ای"],["قدرت ارتباطی","نفوذ"],["غرور","حساسیت به رقبا"]]
+ };
+ const data=known[s]||["پرونده این شخصیت در آرشیو جهنم مازیار ثبت شده است. جزئیات بیشتر با تکمیل دانشنامه شخصیت‌ها اضافه خواهد شد.",["شخصیت منحصربه‌فرد","دارای پیشینه داستانی"],["توانایی‌های ویژه مطابق داستان"],["ویژگی‌های اختصاصی"],["نقاط ضعف اختصاصی"]];
+ const bullets=a=>`<ul>${a.map(x=>`<li>${safe(x)}</li>`).join("")}</ul>`;
+ modal(`<div class="detail-modal">
+  <div>${pic(c)}</div>
+  <div class="detail-content">
+   <div class="hero-kicker" style="margin:0 0 8px">CLASSIFIED CHARACTER FILE</div>
+   <h2>${safe(c.f)}</h2><div class="en">${safe(c.e)}</div>
+   <p><b style="color:#e4b4ff">گروه:</b> ${safe(c.g)}</p>
+   <h3>پرونده شخصیت</h3><p>${safe(data[0])}</p>
+   <h3>ویژگی‌های شخصیتی</h3>${bullets(data[1])}
+   <h3>قدرت‌ها و توانایی‌ها</h3>${bullets(data[2])}
+   <h3>نقاط قوت و ضعف</h3><p>قوت: ${safe(data[3].join("، "))}<br>ضعف: ${safe(data[4].join("، "))}</p>
+   <p style="color:#e6c6f4">🏅 ${fa(w)} انتخاب در چالش &nbsp; · &nbsp; 👑 ${fa(f)} قهرمانی</p>
+   <div class="detail-footer"><button class="btn s" onclick="$('#m').classList.remove('on')">بستن پرونده</button></div>
+  </div>
+ </div>`);
+ sfx(700,.08);burst(innerWidth/2,innerHeight/2,40);
+}
+/* ranking */
+function drawTop(){const d=DB.get(),w=d.w||{},f=d.f||{},L=C.filter(c=>w[c.s]).sort((a,b)=>w[b.s]-w[a.s]),mx=w[L[0]&&L[0].s]||1;
+ $("#tl").innerHTML=L.length?L.map((c,i)=>`<div class="row"><div class="n">${fa(i+1)}</div>${pic(c)}<div class="bb"><b>${c.f}</b> <small>${c.e}</small><i style="width:${w[c.s]/mx*100}%"></i></div><div>${fa(w[c.s])} برد${f[c.s]?` · 🏆${fa(f[c.s])}`:""}</div></div>`).join(""):`<div class="box">هنوز چالشی انجام ندادی! برو شروع کن ⚔️<br><button class="btn" onclick="go('play');start()">شروع</button></div>`}
+/* game */
+let pool,king,chal,total,hist,lock;
+function start(){challengeStartedAt=new Date().toISOString();challengeSaved=false;pool=[...C].sort(()=>Math.random()-.5);king=pool.pop();total=C.length-1;hist=[];lock=0;next();sfx(300,.2,"sawtooth")}
+function next(){if(!pool.length)return end();chal=pool.pop();const dn=total-pool.length-1;
+ $("#app").innerHTML=`<div class="info"><span>مرحله ${fa(dn+1)} از ${fa(total)}</span><span>باقی‌مانده: ${fa(pool.length+2)} نفر</span></div><div class="bar"><i id="pb"></i></div>
+ <div class="arena">${card(king,"king","pick(1)")}<div class="vs">VS</div>${card(chal,"in","pick(2)")}</div><div class="q" style="margin-top:14px;font-size:13px">آخرین حذفی‌ها: ${hist.slice(-3).reverse().join(" ، ")||"—"}</div>`;
+ setTimeout(()=>{const b=$("#pb");if(b)b.style.width=dn/total*100+"%"},50)}
+function pick(n){if(lock)return;lock=1;const cs=$$("#app .c"),w=cs[n==1?0:1],l=cs[n==1?1:0],win=n==1?king:chal,lose=n==1?chal:king;
+ w.classList.add("win");l.classList.add("out");flash();shake();sfx(880,.15,"square");sfx(220,.3,"sawtooth");if(navigator.vibrate)navigator.vibrate([40,30,60]);
+ const r=l.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,45);
+ const d=DB.get();d.w=d.w||{};d.w[win.s]=(d.w[win.s]||0)+1;DB.set(d);hist.push("💀 "+lose.f);
+ setTimeout(()=>{king=win;lock=0;next()},800)}
+function end(){const d=DB.get();d.f=d.f||{};d.f[king.s]=(d.f[king.s]||0)+1;DB.set(d);saveCompletedChallenge();
+ $("#pq").textContent="";$("#app").innerHTML=`<div style="text-align:center"><div class="gl" data-t="برنده نهایی" style="font-size:54px">برنده نهایی</div><div style="max-width:340px;margin:20px auto">${card(king,"king win")}</div>
+ <p>از بین ${fa(C.length)} شخصیت، تو اینو انتخاب کردی! 🔥</p><p style="color:var(--gd)">چالش ساخته مازیار 👑</p>
+ <button class="btn" onclick="start()">🔄 دوباره</button><button class="btn s" onclick="go('top')">🏆 رتبه‌ها</button></div>`;
+ [0,400,900,1500].forEach(t=>setTimeout(()=>{burst(Math.random()*W,H*.4,70);sfx(500+t/3,.2,"triangle")},t))}
+/* init */
+$$("nav [data-p]").forEach(a=>a.classList.toggle("act",a.dataset.p=="home"));
+setTimeout(()=>{$("#load").classList.add("h");stats()},1700);
+</script>
+
+<script>
+/* ==============================================
+   اتصال بازی به حساب کاربری و Google Sheets
+   ============================================== */
+const TOKEN_KEY = "maziyar_hell_token";
+let currentToken = localStorage.getItem(TOKEN_KEY) || "";
+let currentProfile = null;
+let authMode = "login";
+let challengeStartedAt = null;
+let challengeSaved = false;
+
+function authMessage(message, isError=true){
+ const el=document.getElementById("authMessage");
+ if(el){el.textContent=message||"";el.style.color=isError?"#ff9ab4":"#b8f3c7";}
+}
+function setAuthMode(mode){
+ authMode=mode;
+ document.getElementById("loginTab").classList.toggle("active",mode==="login");
+ document.getElementById("registerTab").classList.toggle("active",mode==="register");
+ document.getElementById("displayNameField").style.display=mode==="register"?"block":"none";
+ document.getElementById("confirmPasswordField").style.display=mode==="register"?"block":"none";
+ document.getElementById("authSubmit").textContent=mode==="register"?"ساخت حساب کاربری":"ورود به قلمرو";
+ document.getElementById("passwordInput").autocomplete=mode==="register"?"new-password":"current-password";
+ authMessage("");
+}
+function setBusy(busy){const b=document.getElementById("authSubmit");b.disabled=busy;b.style.opacity=busy ? 0.65 : 1;}
+function showGame(){
+ document.getElementById("authGate").classList.add("hidden");
+ document.getElementById("siteShell").style.display="block";
+ if(currentProfile){document.getElementById("profileDisplayName").textContent=currentProfile.displayName||currentProfile.username;document.getElementById("profileUsername").textContent="@"+(currentProfile.username||"");}
+ refreshAccountData();
+}
+function showAuth(message){
+ document.getElementById("siteShell").style.display="none";
+ document.getElementById("authGate").classList.remove("hidden");
+ if(message)authMessage(message);
+}
+function submitAuth(event){
+ event.preventDefault();
+ const username=document.getElementById("usernameInput").value.trim();
+ const password=document.getElementById("passwordInput").value;
+ const displayName=document.getElementById("displayNameInput").value.trim();
+ if(authMode==="register"){
+  const confirm=document.getElementById("confirmPasswordInput").value;
+  if(password!==confirm){authMessage("رمز عبور و تکرار آن یکسان نیست.");return;}
+  if(password.length<10){authMessage("رمز عبور باید حداقل ۱۰ کاراکتر باشد.");return;}
+  setBusy(true);authMessage("در حال ساخت حساب...");
+  google.script.run.withSuccessHandler(function(result){
+   setBusy(false);setAuthMode("login");document.getElementById("usernameInput").value=username;
+   document.getElementById("passwordInput").value="";document.getElementById("confirmPasswordInput").value="";
+   authMessage((result&&result.message)||"حساب ساخته شد. حالا وارد شو.",false);
+  }).withFailureHandler(function(error){setBusy(false);authMessage(error&&error.message?error.message:"ثبت‌نام انجام نشد.");})
+  .registerUser(username,password,displayName);
+ }else{
+  setBusy(true);authMessage("در حال بررسی اطلاعات ورود...");
+  google.script.run.withSuccessHandler(function(result){
+   setBusy(false);
+   if(!result||!result.success||!result.token){authMessage("ورود ناموفق بود. دوباره تلاش کن.");return;}
+   currentToken=result.token;localStorage.setItem(TOKEN_KEY,currentToken);currentProfile=result.profile||null;
+   document.getElementById("passwordInput").value="";showGame();go("home");
+  }).withFailureHandler(function(error){setBusy(false);authMessage(error&&error.message?error.message:"ورود انجام نشد.");})
+  .loginUser(username,password);
+ }
+}
+function refreshAccountData(){
+ if(!currentToken)return;
+ google.script.run.withSuccessHandler(function(result){
+  if(!result||!result.success||!result.profile)return;
+  currentProfile=result.profile;
+  const p=result.profile;
+  document.getElementById("profileDisplayName").textContent=p.displayName||p.username||"بازیکن";
+  document.getElementById("profileUsername").textContent="@"+(p.username||"");
+  document.getElementById("profileRole").textContent=p.role==="admin"?"مدیر اصلی · ADMIN":"بازیکن · PLAYER";
+  document.getElementById("profileChallenges").textContent=fa(p.totalChallenges||0);
+  document.getElementById("profileWins").textContent=fa(p.totalWins||0);
+  document.getElementById("profileStreak").textContent=fa(p.bestStreak||0);
+  document.getElementById("profileStatus").textContent="اطلاعات حساب با موفقیت به‌روزرسانی شد.";
+ }).withFailureHandler(function(error){
+  const msg=error&&error.message?error.message:"نشست معتبر نیست.";
+  localStorage.removeItem(TOKEN_KEY);currentToken="";currentProfile=null;showAuth(msg+" لطفاً دوباره وارد شو.");
+ }).getProfile(currentToken);
+ loadChallengeHistory();
+}
+function loadChallengeHistory(){
+ if(!currentToken)return;
+ google.script.run.withSuccessHandler(function(result){
+  const list=Array.isArray(result)?result:(result&&Array.isArray(result.history)?result.history:[]);
+  const host=document.getElementById("challengeHistory");
+  if(!list.length){host.innerHTML='<div class="history-empty">هنوز هیچ چالشی در حسابت ثبت نشده است. اولین نبردت را شروع کن! ⚔️</div>';return;}
+  host.innerHTML=list.map(function(item){
+   const champ=escapeHtml(item.champion||"نامشخص");
+   const rounds=fa(item.rounds||0);
+   const date=item.endedAt||item.startedAt||"";
+   const dateText=date?new Date(date).toLocaleString("fa-IR"):"تاریخ نامشخص";
+   return '<div class="history-item"><div><b>👑 '+champ+'</b><small>'+dateText+'</small></div><div>'+rounds+' دور</div></div>';
+  }).join("");
+ }).withFailureHandler(function(error){
+  document.getElementById("challengeHistory").innerHTML='<div class="history-empty">دریافت تاریخچه ناموفق بود: '+escapeHtml(error&&error.message?error.message:"خطای سرور")+'</div>';
+ }).getChallengeHistory(currentToken);
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function logoutAccount(){
+ if(!currentToken){showAuth();return;}
+ google.script.run.withSuccessHandler(function(){
+  localStorage.removeItem(TOKEN_KEY);currentToken="";currentProfile=null;showAuth("با موفقیت از حساب خارج شدی.");
+ }).withFailureHandler(function(error){
+  authMessage(error&&error.message?error.message:"خروج از حساب ناموفق بود.");
+  localStorage.removeItem(TOKEN_KEY);currentToken="";currentProfile=null;showAuth("نشست پاک شد. دوباره وارد شو.");
+ }).logoutUser(currentToken);
+}
+function saveCompletedChallenge(){
+ if(challengeSaved)return;
+ challengeSaved=true;
+ if(!currentToken){document.getElementById("pq").textContent="برای ذخیره نتیجه باید وارد حساب کاربری شوی.";return;}
+ const payload={
+  challengeId:String(Date.now())+"_"+Math.random().toString(36).slice(2),
+  champion:king.f,
+  rounds:hist.length,
+  startedAt:challengeStartedAt||new Date().toISOString()
+ };
+ document.getElementById("pq").textContent="⏳ در حال ذخیره نتیجه در حساب کاربری...";
+ google.script.run.withSuccessHandler(function(result){
+  if(result&&result.success){
+   document.getElementById("pq").textContent="✅ نتیجه این چالش در حساب کاربری‌ات ذخیره شد.";
+   refreshAccountData();
+  }else{
+   document.getElementById("pq").textContent="⚠️ پاسخ سرور برای ذخیره نتیجه معتبر نبود. نتیجه فقط در همین مرورگر باقی مانده است.";
+  }
+ }).withFailureHandler(function(error){
+  document.getElementById("pq").textContent="❌ ذخیره نتیجه ناموفق بود: "+(error&&error.message?error.message:"خطای ارتباط با سرور");
+ }).saveChallenge(currentToken,payload);
+}
+// هنگام باز کردن صفحه، نشست قبلی را از سرور اعتبارسنجی می‌کنیم.
+(function restoreSession(){
+ if(!currentToken){showAuth();return;}
+ google.script.run.withSuccessHandler(function(result){
+  if(result&&result.success&&result.profile){currentProfile=result.profile;showGame();go("home");}
+  else{localStorage.removeItem(TOKEN_KEY);currentToken="";showAuth("برای ادامه دوباره وارد شو.");}
+ }).withFailureHandler(function(){localStorage.removeItem(TOKEN_KEY);currentToken="";showAuth("نشست قبلی معتبر نیست. دوباره وارد شو.");})
+ .getProfile(currentToken);
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38ba66ece33c477bb739def49c31f7e0"}'></script><!-- End Cloudflare Web Analytics -->
+</div><!-- پایان siteShell -->
+</body>
+</html>
